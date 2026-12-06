@@ -1,0 +1,46 @@
+{
+  "name": "depgraph",
+  "displayName": "DepGraph – Dependency Graph & Cycle Finder",
+  "description": "Interactive import graph for JS/TS/Python projects. Finds circular dependencies (Tarjan SCC), the longest dependency chain (DAG DP), hubs, unused files and module instability.",
+  "version": "1.0.0",
+  "publisher": "your-publisher-id",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Visualization", "Linters", "Other"],
+  "keywords": ["dependency graph", "circular dependency", "imports", "architecture", "visualization"],
+  "main": "./out/extension.js",
+  "activationEvents": ["workspaceContains:**/*.{ts,tsx,js,jsx,py}"],
+  "contributes": {
+    "commands": [
+      { "command": "depgraph.show", "title": "Show Dependency Graph", "category": "DepGraph", "icon": "$(type-hierarchy)" },
+      { "command": "depgraph.focusCurrent", "title": "Show Current File in Dependency Graph", "category": "DepGraph" },
+      { "command": "depgraph.refresh", "title": "Re-analyse Imports", "category": "DepGraph" }
+    ],
+    "menus": {
+      "editor/title": [{ "command": "depgraph.focusCurrent", "group": "navigation", "when": "resourceExtname =~ /\\.(ts|tsx|js|jsx|mjs|cjs|py)$/" }],
+      "explorer/context": [{ "command": "depgraph.show", "group": "navigation" }]
+    },
+    "configuration": {
+      "title": "DepGraph",
+      "properties": {
+        "depgraph.exclude": { "type": "array", "items": { "type": "string" }, "default": [], "description": "Extra glob patterns to exclude (node_modules, dist, build, venv… are always excluded)." },
+        "depgraph.maxFiles": { "type": "number", "default": 5000, "description": "Maximum number of files to analyse." },
+        "depgraph.showExternalPackages": { "type": "boolean", "default": false, "description": "Show npm / pip packages as nodes." },
+        "depgraph.ignoreTypeOnlyImports": { "type": "boolean", "default": true, "description": "Ignore `import type` (it does not create a runtime dependency)." },
+        "depgraph.reportCycles": { "type": "boolean", "default": true, "description": "Report circular imports in the Problems panel." }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test test/analysis.test.js",
+    "package": "npx @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0"
+  }
+}
