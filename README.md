@@ -66,16 +66,11 @@ flowchart LR
 
 The analysis core (`src/analysis/*`) has **no VS Code dependency**, so it can be unit-tested with plain Node and reused in a CLI or CI check.
 
-### Algorithms (interview talking points)
+### Algorithms
 - **Tarjan's SCC**, written iteratively with an explicit stack so a 5,000-deep import chain doesn't overflow the JS call stack. It also emits components in *reverse topological order*, which is exactly the order the depth DP needs, so no separate topological sort is required.
 - **Longest path in a DAG** is NP-hard on general graphs but O(V+E) on a DAG. Collapsing each cycle into one node makes the graph a DAG. The chain is rebuilt from stored `next` pointers.
 - **Regex vs AST parsing:** regex is about 100× faster, tolerates half-written code while you type, and is good enough for import extraction. A comment-stripping pre-pass avoids false positives.
 - **Security:** the webview uses a strict Content-Security-Policy with a nonce-only script, and local resources are restricted to `media/`.
-
-## 📄 Resume bullets
-- Built and packaged a **VS Code extension in TypeScript** that visualizes JS/TS/Python import graphs in an interactive webview and reports circular imports in the Problems panel.
-- Implemented **iterative Tarjan SCC** for cycle detection and a **DP over the condensation DAG** for the longest dependency chain, plus fan-in, fan-out and instability metrics. It analyses 5,000 files in under a second.
-- Designed a VS Code-independent analysis core with **7 unit tests**, live re-analysis through file watchers, and a strict CSP for the webview.
 
 ## 🗂 Structure
 ```
