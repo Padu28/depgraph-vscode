@@ -1,5 +1,7 @@
 # ◆ DepGraph: dependency graph and cycle finder for VS Code
 
+![ci](https://github.com/Padu28/depgraph-vscode/actions/workflows/ci.yml/badge.svg)
+
 DepGraph is a VS Code extension that maps every import in a JavaScript, TypeScript or Python workspace into an **interactive graph**.
 It finds **circular dependencies** with Tarjan's algorithm, computes the **longest dependency chain** with dynamic programming on the condensed DAG, and points out the files everything depends on and the files nothing uses.
 Circular imports also show up as warnings in the **Problems** panel, on the exact import line.
@@ -29,7 +31,8 @@ Circular imports also show up as warnings in the **Problems** panel, on the exac
 ## 🚀 Run it
 
 ```bash
-cd 5-DepGraph-VSCode
+git clone https://github.com/Padu28/depgraph-vscode.git
+cd depgraph-vscode
 npm install          # typescript + @types/vscode
 npm run compile
 ```
